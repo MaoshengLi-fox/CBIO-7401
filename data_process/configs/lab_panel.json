@@ -1,0 +1,19 @@
+{
+  "_doc": "v6 laboratory panel shared by the three libraries. Each analyte maps to MIMIC labevents itemids (d_labitems), eICU lab.labname values and SICdb LOINC codes / name regexes (d_references). SICdb: BGA (bedside blood gas) sources take priority over ZL (central lab); both are kept with a source tag. Verify itemids against d_labitems before the first full build.",
+  "panel": {
+    "lactate":     {"unit": "mmol/L", "mimic_itemids": [50813, 52442], "eicu_labnames": ["lactate"], "loinc": ["2524-7", "32693-4", "2518-9"], "sicdb_regex": "^lactat"},
+    "glucose":     {"unit": "mg/dL",  "mimic_itemids": [50931, 52569, 50809], "eicu_labnames": ["glucose", "bedside glucose"], "loinc": ["2345-7", "2339-0", "41651-1"], "sicdb_regex": "^gluk?c?ose \\((bga|zl|bg)"},
+    "potassium":   {"unit": "mEq/L",  "mimic_itemids": [50971, 52610, 50822], "eicu_labnames": ["potassium"], "loinc": ["2823-3", "6298-4", "39789-3"], "sicdb_regex": "^kalium( \\(bg\\))? \\((bga|zl)\\)"},
+    "sodium":      {"unit": "mEq/L",  "mimic_itemids": [50983, 52623, 50824], "eicu_labnames": ["sodium"], "loinc": ["2951-2", "2947-0", "39791-9"], "sicdb_regex": "^natrium( \\(bg\\))? \\((bga|zl)\\)"},
+    "chloride":    {"unit": "mEq/L",  "mimic_itemids": [50902, 52535, 50806], "eicu_labnames": ["chloride"], "loinc": ["2075-0", "2069-3"], "sicdb_regex": "^chlorid \\((bga|zl)\\)"},
+    "bicarbonate": {"unit": "mEq/L",  "mimic_itemids": [50882, 50803], "eicu_labnames": ["bicarbonate", "HCO3"], "loinc": ["1963-8", "1959-6"], "sicdb_regex": "^(akt\\. )?bicarbonat|^hco3"},
+    "creatinine":  {"unit": "mg/dL",  "mimic_itemids": [50912, 52546], "eicu_labnames": ["creatinine"], "loinc": ["2160-0"], "sicdb_regex": "^kreatinin \\(zl\\)|^kreatinin enzymatisch"},
+    "bun":         {"unit": "mg/dL",  "mimic_itemids": [51006, 52647], "eicu_labnames": ["BUN"], "loinc": ["3094-0", "3091-6"], "sicdb_regex": "^harnstoff \\(zl\\)"},
+    "hemoglobin":  {"unit": "g/dL",   "mimic_itemids": [51222, 50811], "eicu_labnames": ["Hgb"], "loinc": ["718-7", "20509-6", "30313-1"], "sicdb_regex": "^h(ä|a)moglobin( \\(bg\\))? \\((bga|zl)\\)"},
+    "wbc":         {"unit": "K/uL",   "mimic_itemids": [51301, 51755], "eicu_labnames": ["WBC x 1000"], "loinc": ["6690-2", "804-5"], "sicdb_regex": "^leukoz?yten \\(zl\\)"},
+    "platelets":   {"unit": "K/uL",   "mimic_itemids": [51265], "eicu_labnames": ["platelets x 1000"], "loinc": ["777-3", "26515-7"], "sicdb_regex": "^thromboz?yten \\(zl\\)"},
+    "ph":          {"unit": "",       "mimic_itemids": [50820], "eicu_labnames": ["pH"], "loinc": ["2744-1", "2746-6", "11558-4"], "sicdb_regex": "^ph \\((bga|zl)\\)"},
+    "pco2":        {"unit": "mmHg",   "mimic_itemids": [50818], "eicu_labnames": ["paCO2"], "loinc": ["2019-8", "11557-6"], "sicdb_regex": "^pco2 \\((bga|zl)\\)"},
+    "po2":         {"unit": "mmHg",   "mimic_itemids": [50821], "eicu_labnames": ["paO2"], "loinc": ["2703-7", "11556-8"], "sicdb_regex": "^po2 \\((bga|zl)\\)"}
+  }
+}

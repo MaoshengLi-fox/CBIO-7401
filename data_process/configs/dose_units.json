@@ -1,0 +1,26 @@
+{
+  "_doc": "v6 dose standardisation: per drug class, the standard rate unit for each unit dimension (mass / unit / ml). '/kg' in the standard unit requires a body weight; ml rates are never dose-available. NEE coefficients follow Kotani et al., Critical Care 2023 (norepinephrine equivalents, ug/kg/min).",
+  "standard_units": {
+    "vasopressor_inotrope": {"mass": "mcg/kg/min", "unit": "units/min"},
+    "sedation_analgesia": {"mass": "mcg/kg/h"},
+    "anticoagulant": {"mass": "mcg/kg/min", "unit": "units/kg/h"},
+    "insulin": {"unit": "units/h"},
+    "antiarrhythmic_rate_control": {"mass": "mcg/kg/min"},
+    "antihypertensive_vasodilator": {"mass": "mcg/kg/min"},
+    "other": {"mass": "mcg/kg/min", "unit": "units/h", "meq": "meq/h", "mmol": "mmol/h"}
+  },
+  "norepinephrine_equivalent": {
+    "_unit": "coefficient applied to the standardised rate; 'per' is the unit the coefficient expects",
+    "norepinephrine": {"coef": 1.0, "per": "mcg/kg/min"},
+    "epinephrine": {"coef": 1.0, "per": "mcg/kg/min"},
+    "phenylephrine": {"coef": 0.06, "per": "mcg/kg/min"},
+    "dopamine": {"coef": 0.01, "per": "mcg/kg/min"},
+    "vasopressin": {"coef": 2.5, "per": "units/min"},
+    "angiotensin": {"coef": 2.5, "per": "mcg/kg/min", "_note": "Kotani: 0.0025 per ng/kg/min = 2.5 per mcg/kg/min"},
+    "terlipressin": {"coef": 10.0, "per": "mg/h"},
+    "metaraminol": {"coef": 0.125, "per": "mcg/kg/min"},
+    "midodrine": {"coef": 0.4, "per": "mg/h"},
+    "methylene blue": {"coef": 0.2, "per": "mg/kg/h"}
+  },
+  "dose_bin_quantiles": [0.2, 0.4, 0.6, 0.8]
+}

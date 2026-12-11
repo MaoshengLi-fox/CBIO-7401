@@ -1,0 +1,25 @@
+# data, weights and run outputs never go into git (PhysioNet data use agreements)
+data/
+models/
+runs/
+logs/
+# python / latex build products
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+.venv/
+venv/
+report/*.aux
+report/*.bbl
+report/*.blg
+report/*.log
+report/*.out
+report/*.fls
+report/*.fdb_latexmk
+.DS_Store
+.env
+
+# not code: report, generated results
+report/
+results/

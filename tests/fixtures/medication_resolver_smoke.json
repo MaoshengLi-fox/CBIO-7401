@@ -1,0 +1,35 @@
+{
+  "schema_version": "rxphys_medication_resolver_2.0",
+  "resolver_version": "smoke_fixture_1.0_NOT_FOR_EVALUATION",
+  "normalization_policy": "nfkc_casefold_alnum_space_symbol_hash_1.0",
+  "intended_use": "unit_and_smoke_tests_only",
+  "mappings": [
+    {
+      "surface": "Norepinephrine",
+      "status": "accepted_normalized_surface",
+      "canonical_node_id": "SMOKE_DRUG:NOREPINEPHRINE",
+      "evaluation_identity": "SMOKE_INGREDIENT:NOREPINEPHRINE",
+      "preferred_name": "norepinephrine",
+      "evidence_ids": ["SMOKE_EVIDENCE:NOREPINEPHRINE"],
+      "alternatives": []
+    },
+    {
+      "surface": "Levophed",
+      "status": "accepted_brand_to_ingredient",
+      "canonical_node_id": "SMOKE_DRUG:NOREPINEPHRINE",
+      "evaluation_identity": "SMOKE_INGREDIENT:NOREPINEPHRINE",
+      "preferred_name": "norepinephrine",
+      "evidence_ids": ["SMOKE_EVIDENCE:LEVOPHED_TO_NOREPINEPHRINE"],
+      "alternatives": []
+    },
+    {
+      "surface": "Propofol",
+      "status": "accepted_normalized_surface",
+      "canonical_node_id": "SMOKE_DRUG:PROPOFOL",
+      "evaluation_identity": "SMOKE_INGREDIENT:PROPOFOL",
+      "preferred_name": "propofol",
+      "evidence_ids": ["SMOKE_EVIDENCE:PROPOFOL"],
+      "alternatives": []
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "source": "mimic",
+  "dataset_id": "jab_mimic_v7",
+  "event_scope": "infusion_core_v6",
+  "split_seed": "jab-v6-20260924",
+  "decision_window_minutes": 10.0,
+  "rate_relative_tolerance": 0.01,
+  "restart_gap_minutes": 60.0,
+  "interval_gap_tolerance_minutes": 1.0,
+  "min_icu_minutes": 360.0,
+  "min_age": 18.0,
+  "include_fluids": true,
+  "include_ventilation": true,
+  "include_glucose": true,
+  "dose_bins_path": "",
+  "mimic_prefilter": true,
+  "origins_time_per_stay": 10,
+  "origins_decision_per_stay": 5,
+  "origin_seed": "jab-v7-origins-20260930",
+  "visibility": "measured",
+  "write_available_variant": true
+}

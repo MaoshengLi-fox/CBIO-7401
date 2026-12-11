@@ -1,0 +1,21 @@
+{
+  "schema_version": "jab_v6_physio_config_1.0",
+  "_doc": "v6 physiology targets and plausible [low, high] bounds. The seven vital-sign bounds are the MIMIC plausibility bounds of the frozen v4.1 catalog (the v4.1 catalog, main branch); blood glucose is the sparse eighth target (mg/dL). Blood pressure keeps invasive/noninvasive sources side by side. Per-library overrides go in configs/<library>_v6.json physiology_bounds_overrides.",
+  "targets": ["heart_rate", "blood_pressure.systolic", "blood_pressure.diastolic", "blood_pressure.mean", "oxygen_saturation", "respiratory_rate", "body_temperature", "blood_glucose"],
+  "sparse_targets": ["blood_glucose"],
+  "bounds": {
+    "heart_rate": [36.0, 160.0],
+    "blood_pressure.systolic": [42.0, 212.0],
+    "blood_pressure.diastolic": [23.0, 132.0],
+    "blood_pressure.mean": [0.0, 293.0],
+    "oxygen_saturation": [66.0, 100.0],
+    "respiratory_rate": [0.0, 48.0],
+    "body_temperature": [34.166666666666664, 39.611111111111114],
+    "blood_glucose": [10.0, 1500.0]
+  },
+  "glucose_sources": {
+    "mimic": {"chartevents_itemids": [220621, 225664, 226537], "labevents_itemid": 50931},
+    "eicu": {"labnames": ["bedside glucose", "glucose"]},
+    "sicdb": {"laboratory_ids": [656, 348], "priority": [656, 348]}
+  }
+}

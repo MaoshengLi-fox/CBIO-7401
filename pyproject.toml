@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rxphys"
+version = "7.0.0"
+description = "TFT-multi under scrutiny: a reproducibility study of joint ICU vital-sign forecasting (CBIO7401 course project)"
+requires-python = ">=3.10"
+# Contract, evaluators, Persist / Active-list baselines, drug knowledge base, data builder.
+dependencies = [
+  "numpy>=1.24",
+]
+
+[project.optional-dependencies]
+# GBDT baseline.
+gbdt = ["scikit-learn>=1.3"]
+# TFT-multi and the neural comparison models.
+nets = ["torch>=2.5"]
+dev = ["pytest>=8", "pyflakes"]
+# Report tables and figures.
+report = ["matplotlib>=3.7"]
+
+[project.scripts]
+rxphys = "rxphys.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["rxphys*", "data_process*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "data_process/tests"]
+# both test trees are packages named "tests": importlib mode keeps them apart (prepend mode fails with
+# "No module named tests.test_adapters" when collecting from the repository root)
+addopts = "--import-mode=importlib"

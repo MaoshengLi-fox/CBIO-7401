@@ -1,0 +1,116 @@
+{
+  "artifacts": {
+    "dataset_identity_map": {
+      "bytes": 916620,
+      "path": "dataset_identity_map.jsonl",
+      "records": 2026,
+      "sha256": "612932485117a58bbb9b7451e9ce06d977295bb0640d3c2ad948226270302763"
+    },
+    "edges": {
+      "bytes": 556412,
+      "path": "drug_edges.jsonl",
+      "records": 1166,
+      "sha256": "3352ccfe0b3536a2747518d150eb6609b92e329accf1cd1658e73805856cb31a"
+    },
+    "evidence": {
+      "bytes": 3919451,
+      "path": "drug_evidence.jsonl",
+      "records": 4958,
+      "sha256": "ef3cc21ca7e303d5dfb197df28fff8b7c74da51ff0c74c3f9d928807d9b40237"
+    },
+    "nodes": {
+      "bytes": 2002544,
+      "path": "drug_nodes.jsonl",
+      "records": 2767,
+      "sha256": "a29dbbc2f13d806b0288dde9c5aed6916596580a89fdfce60853b478b3c1c54f"
+    },
+    "relation_candidates": {
+      "bytes": 0,
+      "path": "relation_candidates.jsonl",
+      "records": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "relation_reviews": {
+      "bytes": 0,
+      "path": "relation_reviews.jsonl",
+      "records": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "resolution_candidates": {
+      "bytes": 466969,
+      "path": "resolution_candidates.jsonl",
+      "records": 813,
+      "sha256": "7941837e13af190308f32c13e7a23f93c9b1a076fdd63ae2df2bef1a7b467b00"
+    },
+    "resolver": {
+      "bytes": 2068252,
+      "path": "medication_resolver.json",
+      "sha256": "fcc7d4aed81114b1fbd11e9592d28cbb96fea864722813bdc3cbcf82d265361c"
+    }
+  },
+  "builder": {
+    "module": "rxphys.drugkb.build",
+    "source_sha256": "7dd07bca972471c604cbf249f4d6e5df89ec6ac64cc7c1e2c6cf526c18bc9c79"
+  },
+  "counts": {
+    "dataset_identity_mappings": 2026,
+    "edge_type": {
+      "HAS_INGREDIENT": 1166
+    },
+    "edges": 1166,
+    "evidence": 4958,
+    "identity_reviews_applied": 36,
+    "node_type": {
+      "Drug": 1829,
+      "Ingredient": 938
+    },
+    "nodes": 2767,
+    "relation_candidates": 0,
+    "relation_documents": 0,
+    "relation_reviews": 0,
+    "resolution_candidates": 813,
+    "resolver_mappings": 5216,
+    "resolver_status": {
+      "accepted_brand_to_ingredient": 1965,
+      "accepted_manual_review": 47,
+      "accepted_normalized_surface": 813,
+      "accepted_rxnorm_exact": 1424,
+      "accepted_rxnorm_synonym": 966,
+      "ambiguous_multiple_concepts": 1
+    }
+  },
+  "graph_contract": {
+    "atc_storage": "node_property",
+    "canonical_drug_identity": "one_node_per_evaluation_identity",
+    "dataset_surface_storage": "resolver_and_dataset_identity_map",
+    "edge_types": [
+      "HAS_INGREDIENT",
+      "INTERACTS_WITH",
+      "THERAPEUTIC_ALTERNATIVE_TO"
+    ],
+    "gpt_candidates_require_review": true,
+    "node_types": [
+      "Drug",
+      "Ingredient"
+    ],
+    "runtime_network_access": false,
+    "surface_alias_storage": "resolver_mapping_not_graph_node",
+    "therapeutic_alternative_requires_indication": true
+  },
+  "graph_edge_schema": "rxphys_drug_edge_1.0",
+  "graph_node_schema": "rxphys_drug_node_1.0",
+  "graph_semantic_content_sha256": "2f331484e9b8ffa0e95071ba2d1547d8654d276afe37d47014d8f3c872e0f7e3",
+  "graph_version": "drug_graph_2.3.0",
+  "research_only": true,
+  "resolver_schema_version": "rxphys_medication_resolver_2.0",
+  "resolver_semantic_content_sha256": "424109aefd428bd96107861305ed827d60c4fdf34f0be2be5b86336e49e5cc9d",
+  "resolver_version": "drug_resolver_3.3.0",
+  "schema_version": "rxphys_drug_knowledge_base_manifest_1.0",
+  "semantic_content_sha256": "e9cd7c851a3e1de1bc6d1faae44de777724a0fa8a5c336ac62eda331e2403ec7",
+  "source": {
+    "path": "data/drugkb/snapshots/rxnav-20260901/source/drug_seed_inventory.json",
+    "schema_version": "rxphys_drug_seed_inventory_1.0",
+    "semantic_content_sha256": "4419fafb7b4edae1d28077632599283e31ff8a6d69bb64cd10ede3aae27d44af",
+    "sha256": "b669b3b33c3dd507488581df941a6a01f26a70c92b58011565ab4e4fe312ec08"
+  }
+}
